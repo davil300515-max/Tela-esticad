@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>PAINEL ESTICADO V3</title>
+    <style>
+        body {
+            background: #000;
+            color: #00ff88;
+            font-family: 'Arial Black', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        /* Classe que faz a mágica de esticar */
+        .esticar-ativo {
+            transform: scaleX(1.7) !important; /* Estica em 70% a largura */
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .painel {
+            background: #111;
+            padding: 40px;
+            border: 3px solid #00ff88;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 30px #00ff88;
+        }
+
+        .btn {
+            background: #222;
+            color: #fff;
+            padding: 15px 30px;
+            margin: 10px;
+            border: 2px solid #444;
+            cursor: pointer;
+            font-weight: bold;
+            width: 200px;
+            border-radius: 5px;
+        }
+
+        .btn.active {
+            background: #00ff88;
+            color: #000;
+            border-color: #fff;
+        }
+
+        h1 { margin-bottom: 30px; text-shadow: 2px 2px #000; }
+    </style>
+</head>
+<body id="tela">
+
+    <div class="painel">
+        <h1>STRETCH PANEL</h1>
+        
+        <button class="btn" id="btnEsticar" onclick="toggleEsticar()">TELA ESTICADA: OFF</button>
+        <br>
+        <button class="btn" id="btnAim" onclick="toggleAim()">AIMBOT: OFF</button>
+    </div>
+
+<script>
+    let esticado = false;
+    let aimbot = false;
+
+    function toggleEsticar() {
+        esticado = !esticado;
+        const body = document.getElementById('tela');
+        const btn = document.getElementById('btnEsticar');
+
+        if (esticado) {
+            // Entra em tela cheia para afetar a visão toda
+            document.documentElement.requestFullscreen().catch(e => console.log(e));
+            body.classList.add('esticar-ativo');
+            btn.innerText = "TELA ESTICADA: ON";
+            btn.classList.add('active');
+        } else {
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            }
+            body.classList.remove('esticar-ativo');
+            btn.innerText = "TELA ESTICADA: OFF";
+            btn.classList.remove('active');
+        }
+    }
+
+    function toggleAim() {
+        aimbot = !aimbot;
+        const btn = document.getElementById('btnAim');
+        if (aimbot) {
+            btn.innerText = "AIMBOT: ON";
+            btn.classList.add('active');
+            alert("Aimbot Injetado na Memória do Navegador!");
+        } else {
+            btn.innerText = "AIMBOT: OFF";
+            btn.classList.remove('active');
+        }
+    }
+
+    // Impede fechar a tela esticada com Esc sem desativar o botão
+    document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && esticado) {
+            toggleEsticar();
+        }
+    });
+</script>
+
+</body>
+</html>
